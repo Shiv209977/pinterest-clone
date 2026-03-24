@@ -122,34 +122,7 @@ npm start
 ```
 
 Frontend runs on **http://localhost:3000**  
-It proxies `/api` requests to `http://localhost:5000` via `package.json`.
-
----
-
-## 🌐 API Reference
-
-### Auth
-| Method | Endpoint | Access | Description |
-|--------|----------|--------|-------------|
-| POST | `/api/auth/register` | Public | Register → `{ token, user }` |
-| POST | `/api/auth/login` | Public | Login → `{ token, user }` |
-| GET | `/api/auth/me` | Private | Get current user |
-
-### Pins
-| Method | Endpoint | Access | Description |
-|--------|----------|--------|-------------|
-| GET | `/api/pins` | Public | All pins (newest first) |
-| GET | `/api/pins/:id` | Public | Single pin |
-| POST | `/api/pins` | Private | Create pin (multipart/form-data: `image`, `title`, `description`, `tags`) |
-| DELETE | `/api/pins/:id` | Private (owner) | Delete pin + Cloudinary image |
-| PUT | `/api/pins/:id/like` | Private | Like / unlike toggle |
-
-### Users
-| Method | Endpoint | Access | Description |
-|--------|----------|--------|-------------|
-| GET | `/api/users/:id` | Public | Get user profile |
-| GET | `/api/users/:id/pins` | Public | Get user's pins |
-| PUT | `/api/users/profile` | Private | Update username / bio |
+It proxies `/api` requests to `http://localhost:5000` via `package.json`.|
 
 ---
 
@@ -173,24 +146,6 @@ Uploaded images are stored in a folder called `pinterest_clone` in your Cloudina
 | `CLOUDINARY_CLOUD_NAME` | backend | Your Cloudinary cloud name |
 | `CLOUDINARY_API_KEY` | backend | Your Cloudinary API key |
 | `CLOUDINARY_API_SECRET` | backend | Your Cloudinary API secret |
-
----
-
-## 📤 Pushing to GitHub
-
-```bash
-# From the root pinterest-clone/ folder
-git init
-git add .
-git commit -m "feat: initial MERN Pinterest clone"
-
-# Create a new repo on GitHub, then:
-git remote add origin https://github.com/YOUR_USERNAME/pinterest-clone.git
-git branch -M main
-git push -u origin main
-```
-
-> ⚠️ Make sure `.env` is in `.gitignore` (it already is) — never commit real secrets.
 
 ---
 
