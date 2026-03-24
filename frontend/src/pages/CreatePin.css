@@ -1,0 +1,60 @@
+.create-page { background: #f9f9f9; }
+.create-container { max-width: 920px; margin: 0 auto; padding: 36px 20px 60px; }
+.create-heading { font-size: 28px; font-weight: 700; margin-bottom: 28px; }
+
+.create-body {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 36px;
+  background: #fff;
+  border-radius: 28px;
+  padding: 36px;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+}
+@media (max-width: 720px) { .create-body { grid-template-columns: 1fr; } }
+
+/* Upload */
+.upload-zone {
+  border: 2px dashed #ccc;
+  border-radius: 20px;
+  min-height: 360px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  background: #fafafa;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.15s, background 0.15s;
+}
+.upload-zone:hover:not(.has-preview),
+.upload-zone.drag-over { border-color: #888; background: #f0f0f0; }
+.upload-zone.has-preview { cursor: default; border: none; }
+
+.upload-placeholder { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 28px; text-align: center; }
+.upload-icon {
+  width: 56px; height: 56px;
+  background: #efefef; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 10px;
+}
+.upload-label { font-size: 14px; color: #767676; }
+.upload-cta { font-size: 15px; font-weight: 600; color: #111; }
+.upload-hint { font-size: 12px; color: #bbb; margin-top: 4px; }
+
+.upload-preview { width: 100%; height: 100%; object-fit: cover; border-radius: 18px; display: block; }
+.change-btn {
+  position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%);
+  background: rgba(0,0,0,0.65); color: #fff;
+  border-radius: 20px; padding: 8px 20px;
+  font-size: 13px; font-weight: 600;
+  transition: background 0.15s;
+}
+.change-btn:hover { background: rgba(0,0,0,0.85); }
+
+/* Form */
+.create-form { display: flex; flex-direction: column; gap: 18px; }
+.create-error { background: #fff0f0; color: #c00; border-radius: 12px; padding: 10px 14px; font-size: 13px; }
+.field-hint { font-weight: 400; color: #aaa; font-size: 12px; }
+
+.create-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 6px; }
+.create-actions button { padding: 10px 24px; font-size: 14px; }
+.create-actions .btn-red:disabled { opacity: 0.55; cursor: not-allowed; }
